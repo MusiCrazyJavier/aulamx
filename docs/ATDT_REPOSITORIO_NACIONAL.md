@@ -26,7 +26,7 @@ https://repositorionacional.atdt.gob.mx/
 | Repositorio | https://github.com/MusiCrazyJavier/aulamx |
 | Release | https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.2 |
 | Paquete Linux | `AulaMX_0.1.2_amd64.deb` (release v0.1.2) |
-| SHA-256 `.deb` | `7345e84dd6f60e3284cc765c567b27a9f88720a81a655630cea7cae821ee32a0` |
+| SHA-256 `.deb` | `d3fcd07e30e3f1f295ff935e53ead80e57cb33e7493c52466dffd1d277a65ef9` |
 | Documentación | `README.md`, `docs/MANUAL_USUARIO.md`, `docs/MANUAL_TECNICO.md`, `docs/ARQUITECTURA.md` |
 | Idioma | Español (México) |
 | Costo | Gratuito; sin cobro por licencia ni suscripción |
