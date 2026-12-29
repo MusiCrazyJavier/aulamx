@@ -6,6 +6,8 @@ AulaMX es una aplicación de escritorio y servidor local para planteles de **pre
 
 > Estado: versión funcional 0.1.1. El backend, la seguridad, los reportes y la interfaz están implementados y probados de punta a punta. Las limitaciones conocidas se describen al final.
 
+> **Aviso de independencia:** AulaMX es una herramienta **independiente y no oficial**. No cuenta con respaldo, aval, patrocinio ni vínculo institucional de la Secretaría de Educación Pública (SEP) ni de ninguna otra autoridad educativa. **No utiliza escudos, logotipos, símbolos oficiales ni elementos de identidad gráfica institucional.** Su diseño se elaboró tomando como referencia el marco normativo y los documentos públicos de la SEP, el DOF y el INAI obtenidos de internet y citados en `docs/sep/`; esa documentación pertenece a sus respectivas instituciones y se incluye únicamente como referencia normativa. Cada plantel o autoridad debe validar la normativa vigente y su uso concreto.
+
 ![Tablero de AulaMX](docs/img/dashboard.png)
 
 ## Contenido
