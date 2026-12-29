@@ -234,7 +234,7 @@ version = "0.1.2"
 dependencies = [
  "anyhow",
  "argon2",
- "base64 0.22.1",
+ "base64 0.23.1",
  "chacha20poly1305",
  "chrono",
  "data-encoding",
@@ -261,7 +261,7 @@ name = "aulamx-custodian"
 version = "0.1.2"
 dependencies = [
  "aulamx-core",
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "rpassword",
  "serde",
@@ -278,7 +278,7 @@ dependencies = [
  "aulamx-core",
  "axum",
  "axum-server",
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "hex",
  "if-addrs",
