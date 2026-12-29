@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Solicitudes de acto de autoridad con firmas asíncronas de testigos.
 //!
 //! El actor (autoridad o director) crea una solicitud con los datos del acto y

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { Classroom, NivelLogro, Rol, SchoolConfig } from './types';
 
 export const ROL_LABEL: Record<Rol, string> = {

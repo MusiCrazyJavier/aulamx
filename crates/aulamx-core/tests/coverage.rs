@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 use chrono::{Duration as ChronoDuration, Local};
 
 use aulamx_core::attendance::{get_attendance, save_attendance};

@@ -422,6 +422,7 @@ aulamx-custodian status [--state ARCHIVO]
 
 - [`docs/MANUAL_TECNICO.md`](docs/MANUAL_TECNICO.md): instalación (`.deb`/fuente), asistente inicial, custodia y retos `AMXQ2`/`AMXR2`, respaldos y restauración, red local/TLS, firewall (ufw/firewalld/Windows/macOS), endurecimiento del sistema operativo, lista de verificación y solución de problemas. Incluye capturas de cada configuración.
 - [`docs/MANUAL_USUARIO.md`](docs/MANUAL_USUARIO.md): guía de uso diario con capturas para **director(a)**, **subdirector(a)**, **docente**, **secretaría** y **autoridad escolar**: ingreso y activación, panel, grupos, alumnos, asistencia (con margen y doble lectura facial), calificaciones, reportes, respaldos, llave maestra, cierre de ciclo, archivo escolar, actos con testigos mediante aviso emergente, recuperación con códigos, rescate local, coberturas temporales (suplencias), evidencia, constancia imprimible, inicio de turno/ausencia del director y recomendaciones de privacidad.
+- [`docs/ATDT_REPOSITORIO_NACIONAL.md`](docs/ATDT_REPOSITORIO_NACIONAL.md): ficha técnica y guía paso a paso para donar/registrar AulaMX en el Repositorio Nacional de Tecnología Pública de la ATDT.
 
 ## Pruebas
 

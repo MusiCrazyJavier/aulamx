@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Reconocimiento facial 100 % local con YuNet (detección) y SFace (embeddings).
 //!
 //! - YuNet: OpenCV Zoo, licencia MIT.

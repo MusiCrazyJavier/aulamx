@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Descarga los modelos de reconocimiento facial usados por AulaMX (OpenCV Zoo)
 # y prepara la versión ONNX de SFace que usa la app.
 # Uso: ./scripts/download_models.sh

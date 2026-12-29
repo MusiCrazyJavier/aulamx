@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Archivo escolar cifrado y visor bajo demanda.
 //!
 //! Cada cierre de ciclo con alumnos que egresan crea un archivo `.aulamxarch`

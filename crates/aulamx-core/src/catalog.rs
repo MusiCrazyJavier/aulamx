@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Catálogo curricular basado en el Plan de Estudio 2022 y el Acuerdo 10/09/23.
 //!
 //! - Preescolar (Fase 2): cuatro campos formativos, evaluación cualitativa.

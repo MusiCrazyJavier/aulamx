@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Utilidades de archivos con permisos privados y escritura atómica.
 //!
 //! AulaMX guarda bases cifradas, llaves envueltas, respaldos e instantáneas

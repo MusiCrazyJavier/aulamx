@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { useState } from 'react';
 import { ArrowRight, Leaf, LockKeyhole, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context';

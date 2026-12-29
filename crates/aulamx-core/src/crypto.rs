@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Primitivas criptográficas de AulaMX.
 //!
 //! - La base SQLCipher usa una clave aleatoria de 32 bytes (DEK).

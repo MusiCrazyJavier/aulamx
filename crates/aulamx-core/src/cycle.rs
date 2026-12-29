@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Cierre de ciclo escolar, reinscripción asistida y limpieza de egresados.
 //!
 //! El director revisa grupo por grupo el destino de cada alumno:

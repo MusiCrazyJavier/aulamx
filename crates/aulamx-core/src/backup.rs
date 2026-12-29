@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Respaldos cifrados y restauración.
 //!
 //! Un respaldo `.aulamx` es un archivo binario:

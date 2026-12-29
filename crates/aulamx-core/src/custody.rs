@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Protocolo de custodia y llave maestra de 24 h.
 //!
 //! La app custodia (en otro dispositivo) guarda una clave X25519 que nunca sale

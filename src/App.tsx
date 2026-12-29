@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AlertTriangle, Leaf, RefreshCw, ShieldAlert } from 'lucide-react';
 import { AuthProvider, ToastProvider, useAuth } from './context';

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Descarga la documentación normativa oficial de la SEP usada para diseñar AulaMX.
 # Uso: ./scripts/download_docs.sh
 set -euo pipefail

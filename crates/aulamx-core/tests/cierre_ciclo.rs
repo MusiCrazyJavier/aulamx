@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 use std::fs;
 
 use aulamx_core::archive::{archive_student_detail, archive_students, list_archives};

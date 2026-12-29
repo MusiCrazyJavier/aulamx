@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Consola de autoridad escolar: activación de cuentas de autoridad y actos
 //! con dos testigos.
 //!

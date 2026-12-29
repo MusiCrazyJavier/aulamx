@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 use rusqlite::{params, Connection};
 
 use crate::classrooms::{get_classroom, require_manage_classroom};

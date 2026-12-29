@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! App custodia de AulaMX. Vive en un dispositivo separado del servidor.
 //!
 //! Guarda la clave privada X25519 y las llaves de las instalaciones

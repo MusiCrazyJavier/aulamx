@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Coberturas temporales de grupo (suplencias).
 //!
 //! El grupo conserva su docente oficial en `classrooms.teacher_id`. Una

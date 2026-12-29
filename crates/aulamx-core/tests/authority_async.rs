@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 use aulamx_core::authority::{
     activate_authority_with_recovery, count_activated_authorities, list_authority_acts,
     recover_authority_with_code, regenerate_recovery_codes, AssignDirectorRequest, AuthorityActCommon,
