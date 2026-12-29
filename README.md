@@ -4,7 +4,7 @@
 
 AulaMX es una aplicación de escritorio y servidor local para planteles de **preescolar, primaria, secundaria y Centros de Atención Múltiple (CAM)**. Permite configurar el modelo educativo del plantel, administrar aulas y docentes, inscribir alumnos, tomar asistencia (manual o con reconocimiento facial local), capturar calificaciones y observaciones, analizar el desempeño con tableros, entregar reportes en PDF y Excel y gobernar la dirección mediante cuentas de autoridad escolar con dos testigos. Todo funciona en el equipo anfitrión y en la red local de la escuela, sin salidas a internet y sin depender de un servidor central.
 
-> Estado: versión funcional 0.1.1. El backend, la seguridad, los reportes y la interfaz están implementados y probados de punta a punta. Las limitaciones conocidas se describen al final.
+> Estado: versión funcional 0.1.2. El backend, la seguridad, los reportes y la interfaz están implementados y probados de punta a punta. Las limitaciones conocidas se describen al final.
 
 > **Aviso de independencia:** AulaMX es una herramienta **independiente y no oficial**. No cuenta con respaldo, aval, patrocinio ni vínculo institucional de la Secretaría de Educación Pública (SEP) ni de ninguna otra autoridad educativa. **No utiliza escudos, logotipos, símbolos oficiales ni elementos de identidad gráfica institucional.** Su diseño se elaboró tomando como referencia el marco normativo y los documentos públicos de la SEP, el DOF y el INAI obtenidos de internet y citados en `docs/sep/`; esa documentación pertenece a sus respectivas instituciones y se incluye únicamente como referencia normativa. Cada plantel o autoridad debe validar la normativa vigente y su uso concreto.
 

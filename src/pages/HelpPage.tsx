@@ -247,7 +247,7 @@ export function HelpPage() {
         </div>
         <div className="card help-card">
           <h2><ShieldCheck size={18} /> Créditos, licencias y soporte técnico</h2>
-          <p><strong>AulaMX</strong> versión {session?.version ?? '0.1.1'} · Aplicación de gestión escolar offline. Creada por <strong>JavierFR</strong> (@MusiCrazyJavier) y licenciada bajo <strong>GPL-3.0-or-later</strong>. Repositorio: <code>https://github.com/MusiCrazyJavier/aulamx</code></p>
+          <p><strong>AulaMX</strong> versión {session?.version ?? '0.1.2'} · Aplicación de gestión escolar offline. Creada por <strong>JavierFR</strong> (@MusiCrazyJavier) y licenciada bajo <strong>GPL-3.0-or-later</strong>. Repositorio: <code>https://github.com/MusiCrazyJavier/aulamx</code></p>
           <p className="small muted">Herramienta independiente y no oficial: no cuenta con aval de la SEP ni de otra autoridad educativa y no utiliza escudos ni símbolos oficiales. El diseño tomó como referencia documentos normativos públicos de la SEP, el DOF y el INAI citados en <code>docs/sep</code>.</p>
           <ul>
             <li><strong>YuNet</strong> (detección de rostros): OpenCV Zoo, licencia MIT.</li>

@@ -18,15 +18,15 @@ https://repositorionacional.atdt.gob.mx/
 | Campo | Valor propuesto |
 |---|---|
 | Nombre | AulaMX |
-| Versión | 0.1.1 |
+| Versión | 0.1.2 |
 | Tipo de solución | App y Web (escritorio Tauri + servidor local + interfaz web en red local) |
 | Categoría sugerida | Administración / servicio educativo público (confirmar catálogo del portal) |
 | Autor y donante | JavierFR (@MusiCrazyJavier), desarrollador independiente |
 | Licencia | GPL-3.0-or-later (código); documentación de terceros en `docs/sep` no está bajo GPL |
 | Repositorio | https://github.com/MusiCrazyJavier/aulamx |
-| Release | https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.1 |
-| Paquete Linux | `AulaMX_0.1.1_amd64.deb` (release v0.1.1) |
-| SHA-256 `.deb` | `e31224b0c8eca65ff9067da66638da64f0750909d2f4907f3cca0c56647a6276` |
+| Release | https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.2 |
+| Paquete Linux | `AulaMX_0.1.2_amd64.deb` (release v0.1.2) |
+| SHA-256 `.deb` | `7345e84dd6f60e3284cc765c567b27a9f88720a81a655630cea7cae821ee32a0` |
 | Documentación | `README.md`, `docs/MANUAL_USUARIO.md`, `docs/MANUAL_TECNICO.md`, `docs/ARQUITECTURA.md` |
 | Idioma | Español (México) |
 | Costo | Gratuito; sin cobro por licencia ni suscripción |
@@ -89,7 +89,7 @@ con cifrado y minimización, y permite auditoría local de acciones sensibles.
 - **Instalación (paquete `.deb`):**
 
   ```bash
-  sudo apt install ./AulaMX_0.1.1_amd64.deb
+  sudo apt install ./AulaMX_0.1.2_amd64.deb
   systemctl status aulamx.service --no-pager
   ```
 
@@ -166,8 +166,8 @@ persona. Pasos:
 4. Copiar los campos de las secciones 1 a 5 de este documento. Si piden RFC,
    domicilio, entidad o teléfono, proporcione solo lo estrictamente requerido; no
    publique datos personales en el repositorio.
-5. Pegar las URL del repositorio y del release `v0.1.1`; adjuntar capturas y, si lo
-   permiten, el enlace a `AulaMX_0.1.1_amd64.deb` y `SHA256SUMS-0.1.1.txt`.
+5. Pegar las URL del repositorio y del release `v0.1.2`; adjuntar capturas y, si lo
+   permiten, el enlace a `AulaMX_0.1.2_amd64.deb` y `SHA256SUMS-0.1.2.txt`.
 6. Confirmar que donar/publicar en el portal **no implique cesión exclusiva** ni
    condiciones incompatibles con GPL-3.0-or-later. Si aparece una cláusula así, no
    aceptar sin revisión legal; el código ya está disponible públicamente bajo GPL.
@@ -182,12 +182,12 @@ persona. Pasos:
 > Nacional de Tecnología Pública
 >
 > Respetables: pongo a disposición de la Secretaría y de la ATDT el sistema AulaMX
-> v0.1.1, herramienta escolar independiente y no oficial para escuelas de educación
+> v0.1.2, herramienta escolar independiente y no oficial para escuelas de educación
 > básica en México, sin costo de licencia y sin dependencia de internet ni de un
 > servidor central. Su código fuente está publicado en
 > https://github.com/MusiCrazyJavier/aulamx bajo GPL-3.0-or-later, con paquete
 > instalable para Linux en
-> https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.1. El diseño tomó como
+> https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.2. El diseño tomó como
 > referencia documentos normativos públicos de la SEP, el DOF y el INAI; no utiliza
 > escudos ni símbolos oficiales. Solicito orientación para registrar la solución en
 > el Repositorio Nacional de Tecnología Pública y, si corresponde, acompañar su

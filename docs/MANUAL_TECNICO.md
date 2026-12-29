@@ -62,11 +62,11 @@ sudo apt install -y build-essential pkg-config libssl-dev libgtk-3-dev \
 
 ### 2.2 Instalar el paquete `.deb`
 
-El paquete se genera con `make bundle-deb` (compila la interfaz y `aulamx-server`, y ejecuta `cargo tauri build --bundles deb`) y queda en `target/release/bundle/deb/AulaMX_0.1.1_amd64.deb`.
+El paquete se genera con `make bundle-deb` (compila la interfaz y `aulamx-server`, y ejecuta `cargo tauri build --bundles deb`) y queda en `target/release/bundle/deb/AulaMX_0.1.2_amd64.deb`.
 
 ```bash
-sha256sum target/release/bundle/deb/AulaMX_0.1.1_amd64.deb
-sudo apt install ./target/release/bundle/deb/AulaMX_0.1.1_amd64.deb
+sha256sum target/release/bundle/deb/AulaMX_0.1.2_amd64.deb
+sudo apt install ./target/release/bundle/deb/AulaMX_0.1.2_amd64.deb
 systemctl status aulamx.service --no-pager
 ```
 

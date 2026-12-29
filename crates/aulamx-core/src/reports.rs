@@ -2,12 +2,10 @@
 use std::collections::HashMap;
 
 use chrono::{Duration, Local};
-use printpdf::path::PaintMode;
 use printpdf::{
-    BuiltinFont, Color, IndirectFontRef, Line, Mm, PdfDocument, PdfLayerIndex, PdfPageIndex, Point, Rect, Rgb,
+    BuiltinFont, Color, Line, LinePoint, Mm, Op, PaintMode, PdfDocument, PdfFontHandle, PdfPage, PdfSaveOptions,
+    Point, Pt, Rect, Rgb, TextItem,
 };
-#[allow(unused_imports)]
-use printpdf::PdfDocumentReference;
 use rusqlite::{params, Connection};
 use rust_xlsxwriter::{Color as XColor, Format, FormatAlign, FormatBorder, Workbook};
 
@@ -137,10 +135,7 @@ const C_AMBER: &str = "#b45309";
 const C_RED: &str = "#b42318";
 
 struct Pdf {
-    doc: printpdf::PdfDocumentReference,
-    regular: IndirectFontRef,
-    bold: IndirectFontRef,
-    pages: Vec<(PdfPageIndex, PdfLayerIndex)>,
+    pages: Vec<Vec<Op>>,
     page: usize,
     w: f32,
     h: f32,
@@ -150,18 +145,10 @@ struct Pdf {
 }
 
 impl Pdf {
-    fn new(title: &str, landscape: bool) -> Self {
+    fn new(_title: &str, landscape: bool) -> Self {
         let (w, h) = if landscape { (279.4_f32, 215.9_f32) } else { (215.9_f32, 279.4_f32) };
-        let _ = title;
-        // Título ASCII para los metadatos del PDF (el título visible va en el encabezado).
-        let (doc, p, l) = PdfDocument::new("AulaMX", Mm(w), Mm(h), "Contenido");
-        let regular = doc.add_builtin_font(BuiltinFont::Helvetica).expect("fuente Helvetica");
-        let bold = doc.add_builtin_font(BuiltinFont::HelveticaBold).expect("fuente Helvetica Bold");
         Pdf {
-            doc,
-            regular,
-            bold,
-            pages: vec![(p, l)],
+            pages: vec![Vec::new()],
             page: 0,
             w,
             h,
@@ -171,14 +158,8 @@ impl Pdf {
         }
     }
 
-    fn layer(&self) -> printpdf::PdfLayerReference {
-        let (p, l) = self.pages[self.page];
-        self.doc.get_page(p).get_layer(l)
-    }
-
     fn add_page(&mut self) {
-        let (p, l) = self.doc.add_page(Mm(self.w), Mm(self.h), "Contenido");
-        self.pages.push((p, l));
+        self.pages.push(Vec::new());
         self.page = self.pages.len() - 1;
         self.y = self.top_margin;
     }
@@ -190,60 +171,70 @@ impl Pdf {
         }
     }
 
-    fn text(&self, x: f32, baseline_top: f32, size: f32, s: &str, bold: bool) {
+    fn text(&mut self, x: f32, baseline_top: f32, size: f32, s: &str, bold: bool) {
+        self.text_colored(x, baseline_top, size, s, bold, C_DARK);
+    }
+
+    fn text_colored(&mut self, x: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
         let clean = pdf_safe(s);
         if clean.is_empty() {
             return;
         }
-        let layer = self.layer();
-        layer.set_fill_color(rgb(C_DARK));
-        let font = if bold { &self.bold } else { &self.regular };
-        layer.use_text(clean, size, Mm(x), Mm(self.h - baseline_top), font);
+        let y = self.h - baseline_top;
+        let font = if bold { BuiltinFont::HelveticaBold } else { BuiltinFont::Helvetica };
+        let ops = &mut self.pages[self.page];
+        ops.push(Op::StartTextSection);
+        ops.push(Op::SetTextCursor { pos: Point::new(Mm(x), Mm(y)) });
+        ops.push(Op::SetFont { font: PdfFontHandle::Builtin(font), size: Pt(size) });
+        ops.push(Op::SetFillColor { col: rgb(color) });
+        ops.push(Op::ShowText { items: vec![TextItem::Text(clean)] });
+        ops.push(Op::EndTextSection);
     }
 
-    fn text_colored(&self, x: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
-        let clean = pdf_safe(s);
-        if clean.is_empty() {
-            return;
-        }
-        let layer = self.layer();
-        layer.set_fill_color(rgb(color));
-        let font = if bold { &self.bold } else { &self.regular };
-        layer.use_text(clean, size, Mm(x), Mm(self.h - baseline_top), font);
-    }
-
-    fn text_center(&self, x: f32, width: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
+    fn text_center(&mut self, x: f32, width: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
         let tw = text_width_mm(s, size, bold);
         self.text_colored(x + ((width - tw) / 2.0).max(0.5), baseline_top, size, s, bold, color);
     }
 
-    fn text_right(&self, x_right: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
+    fn text_right(&mut self, x_right: f32, baseline_top: f32, size: f32, s: &str, bold: bool, color: &str) {
         let tw = text_width_mm(s, size, bold);
         self.text_colored(x_right - tw, baseline_top, size, s, bold, color);
     }
 
-    fn rect_fill(&self, x: f32, y_top: f32, w: f32, h: f32, color: &str) {
-        let layer = self.layer();
-        layer.set_fill_color(rgb(color));
-        layer.add_rect(
-            Rect::new(Mm(x), Mm(self.h - y_top - h), Mm(x + w), Mm(self.h - y_top)).with_mode(PaintMode::Fill),
-        );
-    }
-
-    fn line(&self, x1: f32, y1_top: f32, x2: f32, y2_top: f32, thickness: f32, color: &str) {
-        let layer = self.layer();
-        layer.set_outline_color(rgb(color));
-        layer.set_outline_thickness(thickness);
-        layer.add_line(Line {
-            points: vec![
-                (Point::new(Mm(x1), Mm(self.h - y1_top)), false),
-                (Point::new(Mm(x2), Mm(self.h - y2_top)), false),
-            ],
-            is_closed: false,
+    fn rect_fill(&mut self, x: f32, y_top: f32, w: f32, h: f32, color: &str) {
+        let y = self.h - y_top - h;
+        let ops = &mut self.pages[self.page];
+        ops.push(Op::SetFillColor { col: rgb(color) });
+        ops.push(Op::DrawRectangle {
+            rectangle: Rect {
+                x: Pt::from(Mm(x)),
+                y: Pt::from(Mm(y)),
+                width: Pt::from(Mm(w)),
+                height: Pt::from(Mm(h)),
+                mode: Some(PaintMode::Fill),
+                winding_order: None,
+            },
         });
     }
 
-    fn stroke_box(&self, x: f32, y_top: f32, w: f32, h: f32, thickness: f32, color: &str) {
+    fn line(&mut self, x1: f32, y1_top: f32, x2: f32, y2_top: f32, thickness: f32, color: &str) {
+        let y1 = self.h - y1_top;
+        let y2 = self.h - y2_top;
+        let ops = &mut self.pages[self.page];
+        ops.push(Op::SetOutlineColor { col: rgb(color) });
+        ops.push(Op::SetOutlineThickness { pt: Pt(thickness) });
+        ops.push(Op::DrawLine {
+            line: Line {
+                points: vec![
+                    LinePoint { p: Point::new(Mm(x1), Mm(y1)), bezier: false },
+                    LinePoint { p: Point::new(Mm(x2), Mm(y2)), bezier: false },
+                ],
+                is_closed: false,
+            },
+        });
+    }
+
+    fn stroke_box(&mut self, x: f32, y_top: f32, w: f32, h: f32, thickness: f32, color: &str) {
         self.line(x, y_top, x + w, y_top, thickness, color);
         self.line(x + w, y_top, x + w, y_top + h, thickness, color);
         self.line(x + w, y_top + h, x, y_top + h, thickness, color);
@@ -312,9 +303,18 @@ impl Pdf {
             self.text_colored(12.0, y, 6.8, footer, false, C_MUTED);
             self.text_right(self.w - 12.0, y, 6.8, &format!("Página {} de {}", i + 1, total), false, C_MUTED);
         }
-        self.doc
-            .save_to_bytes()
-            .map_err(|e| AppError::Internal(format!("PDF: {e}")))
+        let w = self.w;
+        let h = self.h;
+        let mut doc = PdfDocument::new("AulaMX");
+        let pages: Vec<PdfPage> = self
+            .pages
+            .into_iter()
+            .map(|ops| PdfPage::new(Mm(w), Mm(h), ops))
+            .collect();
+        doc.with_pages(pages);
+        let mut warnings = Vec::new();
+        let bytes = doc.save(&PdfSaveOptions::default(), &mut warnings);
+        Ok(bytes)
     }
 }
 
@@ -1220,7 +1220,7 @@ pub fn attendance_pdf(conn: &Connection, actor: &UserInfo, req: &ReportRequest) 
     let headers = ["Alumno(a)", "Asistencias", "Faltas", "Retardos", "Justif.", "Total días", "% Asistencia", "Semáforo"];
     let header_h = 7.0;
     let row_h = 5.8;
-    let draw_head = |pdf: &Pdf, y: f32| {
+    let draw_head = |pdf: &mut Pdf, y: f32| {
         pdf.rect_fill(x0, y, total_w, header_h, C_GREEN);
         let mut x = x0;
         for (i, h) in headers.iter().enumerate() {
@@ -1228,7 +1228,8 @@ pub fn attendance_pdf(conn: &Connection, actor: &UserInfo, req: &ReportRequest) 
             x += cols[i];
         }
     };
-    draw_head(&pdf, pdf.y);
+    let head_y = pdf.y;
+    draw_head(&mut pdf, head_y);
     pdf.y += header_h;
     let mut page_start_y = pdf.y;
     for (i, (sid, nombres, apellidos)) in data.students.iter().enumerate() {
@@ -1237,7 +1238,8 @@ pub fn attendance_pdf(conn: &Connection, actor: &UserInfo, req: &ReportRequest) 
             pdf.header(&school, "Reporte de asistencia (continuación)", &subtitle);
             pdf.y = 33.0;
             page_start_y = pdf.y;
-            draw_head(&pdf, pdf.y);
+            let head_y = pdf.y;
+            draw_head(&mut pdf, head_y);
             pdf.y += header_h;
         }
         let att = data.counts.get(sid).copied().unwrap_or_default();

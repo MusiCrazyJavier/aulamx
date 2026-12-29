@@ -16,7 +16,6 @@ use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use chrono::{TimeZone, Utc};
 use data_encoding::BASE32_NOPAD;
 use hmac::{Hmac, Mac};
-use rand_core::OsRng;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use x25519_dalek::{PublicKey, StaticSecret};
@@ -125,7 +124,7 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 // ---------------------------------------------------------------------------
 
 pub fn new_custodian_secret() -> StaticSecret {
-    StaticSecret::random_from_rng(OsRng)
+    StaticSecret::random()
 }
 
 pub fn public_key_of(secret: &StaticSecret) -> [u8; 32] {
@@ -196,7 +195,7 @@ fn seal_aad(vault_id: &str) -> Vec<u8> {
 /// Sella la DEK para la clave pública de custodia. Devuelve base64 estándar de
 /// `ephemeral_pub (32) || nonce (24) || ciphertext (48)`.
 pub fn seal_dek_for_custodian(custodian_pub: &[u8; 32], vault_id: &str, dek: &Dek) -> AppResult<String> {
-    let ephemeral = StaticSecret::random_from_rng(OsRng);
+    let ephemeral = StaticSecret::random();
     let eph_pub = PublicKey::from(&ephemeral).to_bytes();
     let shared = ephemeral.diffie_hellman(&PublicKey::from(*custodian_pub));
     let key = hkdf32(shared.as_bytes(), vault_id.as_bytes(), b"aulamx-custodian-seal-v1");
@@ -338,7 +337,7 @@ pub fn create_master_challenge(
     auth_key: &[u8; 32],
 ) -> (MasterChallenge, String) {
     let nonce = random_array::<16>();
-    let ephemeral_secret = StaticSecret::random_from_rng(OsRng);
+    let ephemeral_secret = StaticSecret::random();
     let ephemeral_public = PublicKey::from(&ephemeral_secret).to_bytes();
     let payload = challenge_payload(&nonce, &ephemeral_public, now_secs);
     let mac = challenge_mac(auth_key, mode, vault_id, &payload);
