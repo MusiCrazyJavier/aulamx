@@ -1,0 +1,25 @@
+[package]
+name = "aulamx"
+version = "0.1.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "AulaMX · Control escolar offline"
+
+[lib]
+name = "aulamx_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+aulamx-server = { path = "../crates/aulamx-server" }
+aulamx-core = { path = "../crates/aulamx-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "3.1", features = ["v2_40"] }

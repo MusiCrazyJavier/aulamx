@@ -1,0 +1,19 @@
+AulaMX
+Copyright (C) 2026 JavierFR (@MusiCrazyJavier)
+https://github.com/MusiCrazyJavier/aulamx
+
+Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los
+términos de la GNU General Public License versión 3 o posterior, publicada por
+la Free Software Foundation. El texto completo de la licencia está en el
+archivo LICENSE.
+
+De acuerdo con GPL-3.0-or-later, cualquier redistribución del programa o de una
+obra derivada debe conservar los avisos de copyright y de licencia y cumplir
+las condiciones de la licencia, incluyendo la puesta a disposición del código
+fuente cuando corresponda. Se solicita que en la documentación institucional,
+académica o técnica que use AulaMX se dé crédito al proyecto y a su autor.
+
+La licencia GPL no concede derechos sobre el nombre "AulaMX", sus logotipos o
+signos distintivos. La documentación normativa de terceros incluida en
+`docs/sep` pertenece a la SEP, el DOF y el INAI y no forma parte del código
+licenciado bajo GPL; consulte `THIRD_PARTY_LICENSES.md`.

@@ -1,0 +1,40 @@
+[package]
+name = "aulamx-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "aulamx_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aulamx-server"
+path = "src/main.rs"
+
+[dependencies]
+aulamx-core = { path = "../aulamx-core" }
+anyhow.workspace = true
+axum = { version = "0.8", features = ["json", "http1", "tokio"] }
+axum-server = { version = "0.9", default-features = false, features = ["tls-rustls-ring"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "fs"] }
+tower = "0.5"
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hex.workspace = true
+parking_lot.workspace = true
+zeroize.workspace = true
+rust-embed = "8"
+mime_guess = "2"
+rcgen = { version = "0.13", features = ["x509-parser", "pem"] }
+if-addrs = "0.13"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }

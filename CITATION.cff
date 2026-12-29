@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usa o cita AulaMX en documentación técnica, académica o institucional, cite esta versión."
+title: "AulaMX: control escolar offline para escuelas de educación básica en México"
+abstract: "Aplicación de escritorio y servidor local para gestión escolar en planteles de educación básica en México: asistencia, calificaciones, reportes, respaldos cifrados y gobernanza con dos testigos. Funciona sin internet y sin servidor central."
+type: software
+authors:
+  - name: "JavierFR (MusiCrazyJavier)"
+    website: "https://github.com/MusiCrazyJavier"
+repository-code: "https://github.com/MusiCrazyJavier/aulamx"
+url: "https://github.com/MusiCrazyJavier/aulamx"
+license: "GPL-3.0-or-later"
+version: "0.1.1"
+date-released: "2026-12-28"
+keywords:
+  - educación básica
+  - México
+  - control escolar
+  - software libre
+  - offline
+  - Tauri
+  - Rust

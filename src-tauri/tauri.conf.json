@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AulaMX",
+  "version": "0.1.1",
+  "identifier": "mx.aulamx.app",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "shortDescription": "Control escolar offline para escuelas de educación básica en México",
+    "longDescription": "AulaMX permite llevar asistencia y calificaciones de alumnos de preescolar, primaria, secundaria y CAM sin conexión a internet, con base de datos cifrada, reconocimiento facial local, reportes y respaldos protegidos por una llave maestra de 24 horas.",
+    "copyright": "© 2026 AulaMX",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-plugins-bad",
+          "gstreamer1.0-libav"
+        ],
+        "files": {
+          "/usr/lib/systemd/system/aulamx.service": "packaging/aulamx.service",
+          "/usr/bin/aulamx-server": "../target/release/aulamx-server"
+        },
+        "postInstallScript": "packaging/postinst",
+        "preRemoveScript": "packaging/prerm",
+        "postRemoveScript": "packaging/postrm"
+      }
+    }
+  }
+}

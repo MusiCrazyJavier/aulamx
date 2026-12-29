@@ -1,0 +1,22 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / interfaz
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tauri
+src-tauri/gen/
+src-tauri/target/
+
+# Datos locales y temporales
+*.aulamx
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
+

@@ -1,0 +1,46 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # Usuario de sistema sin privilegios y sin shell para el servicio.
+    if ! getent group aulamx >/dev/null 2>&1; then
+        addgroup --system aulamx >/dev/null 2>&1 || true
+    fi
+    if ! getent passwd aulamx >/dev/null 2>&1; then
+        adduser --system --home /var/lib/aulamx --no-create-home \
+            --shell /usr/sbin/nologin --ingroup aulamx aulamx >/dev/null 2>&1 || true
+    fi
+    install -d -o aulamx -g aulamx -m 0700 /var/lib/aulamx 2>/dev/null || true
+
+    # Migración única desde la app de escritorio anterior (Tauri) si el
+    # servicio aún no tiene base de datos y existe exactamente un directorio
+    # de datos legado. No sobrescribe datos existentes del servicio.
+    if [ ! -e /var/lib/aulamx/aulamx.db ]; then
+        legacy_count=0
+        legacy_dir=""
+        for d in /home/*/.local/share/mx.aulamx.app; do
+            if [ -f "$d/aulamx.db" ]; then
+                legacy_count=$((legacy_count + 1))
+                legacy_dir="$d"
+            fi
+        done
+        if [ "$legacy_count" -eq 1 ]; then
+            cp -a "$legacy_dir/." /var/lib/aulamx/
+            chown -R aulamx:aulamx /var/lib/aulamx
+            chmod 700 /var/lib/aulamx
+            echo "AulaMX: datos existentes migrados de $legacy_dir a /var/lib/aulamx"
+        fi
+    fi
+
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        systemctl enable aulamx.service >/dev/null 2>&1 || true
+        if systemctl is-active --quiet aulamx.service; then
+            systemctl restart aulamx.service >/dev/null 2>&1 || true
+        else
+            systemctl start aulamx.service >/dev/null 2>&1 || true
+        fi
+    fi
+fi
+
+exit 0
