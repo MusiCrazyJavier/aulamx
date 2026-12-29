@@ -33,9 +33,10 @@ use crate::users::verify_vault_matches_db;
 
 pub const BACKUP_MAGIC: &[u8; 10] = b"AULAMXBAK1";
 pub const BACKUP_FORMAT: &str = "aulamx-backup-v1";
-const MAX_HEADER_LEN: usize = 4 * 1024 * 1024;
+const MAX_HEADER_LEN: usize = 256 * 1024;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct BackupSchool {
     pub nombre: String,
     pub cct: String,
@@ -59,6 +60,7 @@ impl From<&SchoolConfig> for BackupSchool {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct BackupHeader {
     pub format: String,
     pub app_version: String,
@@ -131,12 +133,59 @@ fn parse_envelope(bytes: &[u8]) -> AppResult<(BackupHeader, &[u8])> {
     if len == 0 || len > MAX_HEADER_LEN || bytes.len() < 14 + len {
         return Err(AppError::BadRequest("Encabezado de respaldo corrupto.".into()));
     }
+    // El encabezado es entrada no confiable hasta que se valida y autentica:
+    // se limita su tamaño, se rechazan campos desconocidos y se acotan todos
+    // los textos antes de usarlo.
     let header: BackupHeader = serde_json::from_slice(&bytes[14..14 + len])
         .map_err(|_| AppError::BadRequest("Encabezado de respaldo ilegible.".into()))?;
-    if header.format != BACKUP_FORMAT {
+    validate_backup_header(&header)?;
+    Ok((header, &bytes[14 + len..]))
+}
+
+fn validate_backup_header(h: &BackupHeader) -> AppResult<()> {
+    if h.format != BACKUP_FORMAT {
         return Err(AppError::BadRequest("Formato de respaldo no soportado.".into()));
     }
-    Ok((header, &bytes[14 + len..]))
+    let text_ok = |s: &str, max: usize| s.chars().count() <= max && !s.chars().any(|c| c.is_control());
+    if !text_ok(&h.app_version, 32)
+        || !text_ok(&h.created_at, 64)
+        || !text_ok(&h.label, 200)
+        || !text_ok(&h.school.nombre, 200)
+        || !text_ok(&h.school.cct, 32)
+        || !text_ok(&h.school.ciclo_escolar, 32)
+        || !text_ok(&h.school.tipo_plantel, 32)
+        || !text_ok(&h.school.modalidad, 64)
+        || h.school.cam_tipo.as_deref().map(|s| !text_ok(s, 64)).unwrap_or(false)
+        || !text_ok(&h.vault_id, 64)
+        || h.vault_id.is_empty()
+        || !text_ok(&h.vault.created_at, 64)
+        || h.vault.wraps.len() > 64
+        || h.vault.custodian.as_ref().map(|c| {
+            !text_ok(&c.key_id, 64)
+                || !text_ok(&c.public_key_b64, 256)
+                || !text_ok(&c.recovery_blob_b64, 8192)
+                || !text_ok(&c.enrolled_at, 64)
+        }).unwrap_or(false)
+    {
+        return Err(AppError::BadRequest("Encabezado de respaldo fuera de límites.".into()));
+    }
+    for w in &h.vault.wraps {
+        if !text_ok(&w.username, 64)
+            || !text_ok(&w.salt_b64, 64)
+            || !text_ok(&w.nonce_b64, 128)
+            || !text_ok(&w.ciphertext_b64, 512)
+        {
+            return Err(AppError::BadRequest("Encabezado de respaldo fuera de límites.".into()));
+        }
+    }
+    if h.db_sha256.len() != 64
+        || !h.db_sha256.chars().all(|c| c.is_ascii_hexdigit())
+        || h.wrap_nonce_b64.len() > 128
+        || h.wrapped_backup_key_b64.len() > 512
+    {
+        return Err(AppError::BadRequest("Encabezado de respaldo inválido.".into()));
+    }
+    Ok(())
 }
 
 fn backup_info_from(header: &BackupHeader, envelope: &[u8]) -> BackupInfo {

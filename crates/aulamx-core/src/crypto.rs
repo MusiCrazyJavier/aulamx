@@ -160,7 +160,9 @@ pub fn verify_password(password: &str, phc: &str) -> bool {
 pub fn verify_dummy_password(password: &str) {
     static DUMMY: OnceLock<String> = OnceLock::new();
     let hash = DUMMY.get_or_init(|| {
-        hash_password("AulaMX-dummy-verification-P0w!2026").unwrap_or_default()
+        // Contraseña señuelo aleatoria por proceso: nunca es una credencial real.
+        let dummy = generate_password();
+        hash_password(&dummy).unwrap_or_default()
     });
     let _ = verify_password(password, hash);
 }
@@ -362,7 +364,7 @@ mod tests {
     fn policy_and_generation() {
         for _ in 0..200 {
             let p = generate_password();
-            assert!(validate_password_policy(&p).is_ok(), "generada inválida: {p}");
+            assert!(validate_password_policy(&p).is_ok(), "contraseña generada inválida");
         }
         assert!(validate_password_policy("corta1").is_err());
         assert!(validate_password_policy("sinNumerosSoloLetras").is_err());

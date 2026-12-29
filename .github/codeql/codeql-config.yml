@@ -1,0 +1,7 @@
+name: "AulaMX CodeQL"
+paths-ignore:
+  - "crates/**/tests/**"
+  - "crates/**/examples/**"
+  - "src-tauri/gen/**"
+  - "docs/**"
+  - "models/**"

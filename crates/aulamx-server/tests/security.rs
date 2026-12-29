@@ -1306,8 +1306,11 @@ async fn desbloqueo_remoto_por_login_en_red_local() {
     tokio::time::sleep(std::time::Duration::from_millis(250)).await;
 
     // Un docente inicia sesión desde un cliente remoto por HTTPS y desbloquea la base.
+    // El cliente confía únicamente en la CA local de AulaMX (sin desactivar TLS).
+    let ca_pem = server.ca_pem.clone().expect("CA local de AulaMX");
+    let ca = reqwest::Certificate::from_pem(ca_pem.as_bytes()).unwrap();
     let remote = reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
+        .add_root_certificate(ca)
         .build()
         .unwrap();
     let res = remote
