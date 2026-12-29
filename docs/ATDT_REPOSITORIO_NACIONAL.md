@@ -152,6 +152,50 @@ con cifrado y minimización, y permite auditoría local de acciones sensibles.
 - `docs/img/manual/c01b-cobertura-creada.png` — coberturas temporales.
 - `docs/img/manual/t09-red-local.png` — acceso en red local y certificado.
 
+## 8. Si el portal responde “Su cuenta de usuario no está autorizado para ingresar”
+
+Ese mensaje **no es un fallo de contraseña de Llave MX**: es una restricción de
+autorización del propio Repositorio Nacional. La Ley Nacional para Eliminar
+Trámites Burocráticos (DOF 16/07/2025) define el Repositorio Nacional de
+Tecnología Pública como el instrumento donde los **Sujetos Obligados**
+(dependencias y entidades federales, estatales, municipales y alcaldías, así
+como los poderes y órganos autónomos) comparten el código de sus soluciones
+(arts. 87, 91–93). Las donaciones se reciben a través de la Autoridad Nacional
+(ATDT) mediante el mecanismo jurídico correspondiente; una persona física
+independiente no es un Sujeto Obligado y normalmente no tiene rol de donante
+habilitado en el portal.
+
+Pasos cuando aparece ese mensaje:
+
+1. Confirma que puedes iniciar sesión en https://www.llave.gob.mx (cuenta
+   Llave MX nacional, no Llave CDMX ni una llave estatal) y que tu correo y
+   teléfono están verificados. No crees otra cuenta Llave MX.
+2. Guarda una captura del error con fecha y la URL del portal.
+3. Llama al **Centro de Atención 079** (079 desde México, 24 h; desde el
+   extranjero +52 55 2230 2101) o escribe a
+   **llavemx@transformaciondigital.gob.mx** pidiendo que canalicen tu caso al
+   área administradora del **Repositorio Nacional de Tecnología Pública /
+   Centro Nacional de Tecnología Pública (CNTP)** de la ATDT. Pregunta
+   expresamente si existe autorización para personas físicas donantes o cuál
+   es el mecanismo para que una institución reciba la donación.
+4. También puedes acudir a la ATDT (Calle El Oro 17, Col. Roma Norte, Alcaldía
+   Cuauhtémoc, C.P. 06700, Ciudad de México) o a https://www.gob.mx/atdt.
+5. Ruta institucional recomendada: pide a la **SEP** (o a una autoridad
+   educativa estatal/municipal, que sí es Sujeto Obligado) que evalúe AulaMX y,
+   si lo adopta, lo comparta/integre al Repositorio Nacional conforme a los
+   arts. 91–93. La SEP puede solicitar la integración o firmar el instrumento
+   jurídico correspondiente sin que tú cedas la titularidad de tu código; el
+   código ya está publicado bajo GPL-3.0-or-later.
+6. No firmes cesiones exclusivas ni condiciones incompatibles con GPL sin
+   revisión legal. Mientras tanto, GitHub sigue siendo la fuente oficial y
+   pública de AulaMX.
+
+### Mensaje para 079 / llavemx@transformaciondigital.gob.mx
+
+> Asunto: Solicitud de orientación para donar software al Repositorio Nacional de Tecnología Pública
+>
+> Buen día: al intentar ingresar a https://repositorionacional.atdt.gob.mx con mi cuenta Llave MX aparece el mensaje “Su cuenta de usuario no está autorizado para ingresar a este sistema. Por favor, contacte al administrador”. Soy desarrollador independiente y deseo donar gratuitamente el sistema AulaMX v0.1.2, publicado bajo licencia GPL-3.0-or-later en https://github.com/MusiCrazyJavier/aulamx y https://github.com/MusiCrazyJavier/aulamx/releases/tag/v0.1.2. AulaMX es una herramienta escolar independiente y no oficial, sin escudos ni símbolos oficiales. Agradezco su orientación para: (1) saber si una persona física puede ser autorizada como donante, o (2) identificar el área o Sujeto Obligado (por ejemplo SEP) que debe recibir la solicitud de integración. Quedo atento. JavierFR (@MusiCrazyJavier).
+
 ## 8. Qué falta y solo puede hacer el titular
 
 El envío al portal requiere **Llave MX** y la aceptación personal de términos y
